@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Explorer Foundations Test 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --navy: #1a2744; --navy-mid: #2c3e6b; --gold: #c8973a; --gold-light: #e8c87a; --cream: #faf8f3; --cream-dark: #f0ece0; --text: #1e1e1e; --text-mid: #4a4a4a; --text-light: #7a7a7a; --border: #d8d2c0; --correct: #2d6a4f; --incorrect: #9b2226; --radius: 6px; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--text); font-size: 16px; line-height: 1.7; }
+  .site-header { background: var(--navy); padding: 2.5rem 0 2rem; text-align: center; border-bottom: 4px solid var(--gold); }
+  .site-header h1 { font-family: 'Libre Baskerville', serif; color: #fff; font-size: 1.9rem; font-weight: 700; }
+  .site-header .subtitle { color: var(--gold-light); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.4rem; font-weight: 300; }
+  .main-wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  .info-card { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: var(--radius); padding: 2rem 2.5rem; margin-bottom: 2.5rem; }
+  .info-card h2 { font-family: 'Libre Baskerville', serif; font-size: 1rem; color: var(--navy); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--cream-dark); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 580px) { .info-grid { grid-template-columns: 1fr; } }
+  .field-group label { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 0.4rem; }
+  .field-group input { width: 100%; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.85rem; font-size: 1rem; font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--text); }
+  .field-group input:focus { outline: none; border-color: var(--navy-mid); background: #fff; }
+  .test-section { margin-bottom: 2.5rem; }
+  .section-header { background: var(--navy); color: #fff; padding: 0.9rem 1.5rem; border-radius: var(--radius) var(--radius) 0 0; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .lesson-tag { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); font-weight: 300; }
+  .section-title { font-family: 'Libre Baskerville', serif; font-size: 1rem; font-weight: 700; }
+  .passage-card { background: var(--cream-dark); border: 1px solid var(--border); border-top: none; padding: 1.5rem 2rem; font-family: 'Libre Baskerville', serif; font-size: 0.93rem; line-height: 1.8; }
+  .passage-card p { margin-bottom: 0.85rem; }
+  .passage-card p:last-child { margin-bottom: 0; }
+  .passage-card .para-label { font-weight: 700; color: var(--navy-mid); }
+  .passage-card .footnotes { border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 0.75rem; font-size: 0.82rem; color: var(--text-mid); }
+  .directions-bar { background: #fff; border: 1px solid var(--border); border-top: none; padding: 0.8rem 1.5rem; font-size: 0.85rem; color: var(--navy-mid); font-style: italic; font-family: 'Libre Baskerville', serif; }
+  .directions-bar.top-border { border-top: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; }
+  .questions-block { background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--radius) var(--radius); }
+  .question-row { padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--cream-dark); display: flex; gap: 1rem; align-items: flex-start; }
+  .question-row:last-child { border-bottom: none; }
+  .q-num { font-weight: 700; color: var(--navy-mid); font-size: 0.9rem; min-width: 28px; padding-top: 2px; }
+  .q-body { flex: 1; }
+  .q-text { font-size: 0.95rem; margin-bottom: 0.65rem; }
+  .q-text em { font-style: italic; }
+  .mc-options { display: flex; flex-direction: column; gap: 0.4rem; }
+  .mc-option { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; padding: 0.4rem 0.65rem; border-radius: 4px; border: 1px solid transparent; transition: background 0.1s; }
+  .mc-option:hover { background: var(--cream); border-color: var(--border); }
+  .mc-option input[type="radio"], .mc-option input[type="checkbox"] { margin-top: 3px; accent-color: var(--navy); }
+  .option-letter { font-weight: 600; color: var(--navy-mid); font-size: 0.85rem; min-width: 18px; }
+  .option-text { font-size: 0.9rem; }
+  .answer-select { border: 1px solid var(--border); border-radius: 4px; padding: 0.4rem 0.7rem; font-size: 0.9rem; font-family: 'Source Sans 3', sans-serif; color: var(--text); background: var(--cream); cursor: pointer; min-width: 160px; }
+  .answer-select:focus { outline: none; border-color: var(--navy-mid); background: #fff; }
+  .fill-sentence { font-size: 0.93rem; line-height: 2.2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .word-box { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; padding: 0.6rem 0.85rem; background: var(--cream-dark); border: 1px solid var(--border); border-radius: 4px; }
+  .word-pill { background: var(--navy); color: #fff; font-size: 0.82rem; padding: 0.2rem 0.7rem; border-radius: 20px; font-weight: 600; }
+  .match-key { background: var(--cream-dark); border: 1px solid var(--border); border-radius: 4px; padding: 0.5rem 0.85rem; margin-bottom: 0.75rem; font-size: 0.82rem; line-height: 1.7; }
+  .submit-area { text-align: center; padding: 2rem 0; }
+  .submit-btn { background: var(--navy); color: #fff; font-family: 'Source Sans 3', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.06em; padding: 0.85rem 3rem; border: none; border-radius: var(--radius); cursor: pointer; transition: background 0.15s; }
+  .submit-btn:hover { background: var(--navy-mid); }
+  .submit-btn:disabled { background: #aaa; cursor: not-allowed; }
+  .results-card { display: none; background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--gold); border-radius: var(--radius); padding: 2.5rem; text-align: center; margin-top: 2rem; }
+  .results-card.visible { display: block; }
+  .score-display { font-family: 'Libre Baskerville', serif; font-size: 4rem; font-weight: 700; color: var(--navy); line-height: 1; }
+  .score-label { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-top: 0.5rem; }
+  .score-meta { margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-mid); line-height: 1.8; }
+  .status-msg { margin-top: 1.25rem; font-size: 0.88rem; color: var(--text-light); font-style: italic; }
+  .status-msg.ok { color: var(--correct); font-style: normal; font-weight: 600; }
+  .status-msg.err { color: var(--incorrect); }
+  .warning-bar { display: none; background: #fff3cd; border: 1px solid #ffc107; border-radius: var(--radius); padding: 0.75rem 1.25rem; margin-bottom: 1rem; font-size: 0.9rem; color: #7a5c00; }
+  .warning-bar.visible { display: block; }
+  .question-row.unanswered { background: #fff9ec; }
+  sup { font-size: 0.7em; vertical-align: super; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="subtitle">Reading Explorer Foundations</div>
+  <h1>Test 5 &mdash; Unit 9</h1>
+</header>
+<div class="main-wrap">
+
+  <div class="info-card">
+    <h2>Student Information</h2>
+    <div class="info-grid">
+      <div class="field-group"><label for="student-name">Full Name</label><input type="text" id="student-name" placeholder="e.g. Tanaka Yuki" autocomplete="off"></div>
+      <div class="field-group"><label for="student-id">Student Number</label><input type="text" id="student-id" placeholder="e.g. 20240123" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LESSON A ==================== -->
+
+  <!-- Q1–5: A Love Poem in Stone -->
+  <div class="test-section">
+    <div class="section-header">
+      <span class="section-title">A Love Poem in Stone</span>
+      <span class="lesson-tag">Lesson A &bull; Questions 1–5</span>
+    </div>
+    <div class="passage-card">
+      <p><span class="para-label">[A]</span> Often called "a love poem<sup>1</sup> in stone," the Taj Mahal is one of the most beautiful buildings ever made. It is also perhaps the most beautiful expression<sup>2</sup> of love in the world.</p>
+      <p><span class="para-label">[B]</span> The emperor Shah Jahan built the Taj Mahal for his empress, Mumtaz Mahal. They lived happily together for 18 years. Then, in 1631, Mumtaz died during the birth of their fourteenth child. Before she died, the emperor made her a promise. To remember her, he would build the most beautiful monument in the world.</p>
+      <p><span class="para-label">[C]</span> Building the Taj Mahal was a huge task. It is said that it took more than 20,000 people and 1,000 elephants. They worked for over 20 years to build the monument and its central dome.<sup>3</sup></p>
+      <p><span class="para-label">[D]</span> In 1658, five years after the building was finished, Shah Jahan's son became emperor. He put Shah Jahan in prison.<sup>4</sup> Shah Jahan stayed there until his death in 1666. His body was then put in the Taj Mahal with the woman he loved.</p>
+      <p><span class="para-label">[E]</span> There are many legends about the Taj Mahal. In one story, Shah Jahan had the builders' hands cut off after the building was complete. This was supposedly done so they could never build anything as beautiful as the Taj Mahal. Another says he also wanted to build a black Taj Mahal. These are interesting stories, but they are probably not true.</p>
+      <p><span class="para-label">[F]</span> The love story between Shah Jahan and his wife ended sadly. But the monument to their love still stands today. Millions of tourists visit every year. They come to see the marble change color in the light of the rising sun or a full moon.</p>
+      <div class="footnotes">
+        <sup>1</sup> A <strong>poem</strong> is a piece of writing that usually has rhythm.<br>
+        <sup>2</sup> An <strong>expression</strong> of love is a way of showing your feelings.<br>
+        <sup>3</sup> A <strong>dome</strong> is a rounded roof.<br>
+        <sup>4</sup> A <strong>prison</strong> is a place where people who break the law are kept.
+      </div>
+    </div>
+    <div class="directions-bar">Directions: Choose the best answer for each question.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="1"><div class="q-num">1.</div><div class="q-body">
+        <div class="q-text">The following sentence would be best placed at the end of which paragraph? <em>Like many love poems, there is also a sad part in this story.</em></div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q1" value="a"><span class="option-letter">a.</span><span class="option-text">Paragraph A</span></label>
+          <label class="mc-option"><input type="radio" name="q1" value="b"><span class="option-letter">b.</span><span class="option-text">Paragraph D</span></label>
+          <label class="mc-option"><input type="radio" name="q1" value="c"><span class="option-letter">c.</span><span class="option-text">Paragraph E</span></label>
+          <label class="mc-option"><input type="radio" name="q1" value="d"><span class="option-letter">d.</span><span class="option-text">Paragraph F</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="2"><div class="q-num">2.</div><div class="q-body">
+        <div class="q-text">What is paragraph B mostly about?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q2" value="a"><span class="option-letter">a.</span><span class="option-text">how many children the emperor had</span></label>
+          <label class="mc-option"><input type="radio" name="q2" value="b"><span class="option-letter">b.</span><span class="option-text">why Shah Jahan built the Taj Mahal</span></label>
+          <label class="mc-option"><input type="radio" name="q2" value="c"><span class="option-letter">c.</span><span class="option-text">what makes the Taj Mahal beautiful</span></label>
+          <label class="mc-option"><input type="radio" name="q2" value="d"><span class="option-letter">d.</span><span class="option-text">what Mumtaz Mahal was like</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="3"><div class="q-num">3.</div><div class="q-body">
+        <div class="q-text">In the last sentence of paragraph C, what does <em>central</em> mean?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q3" value="a"><span class="option-letter">a.</span><span class="option-text"><em>noun</em>; a place with a lot of a type of thing</span></label>
+          <label class="mc-option"><input type="radio" name="q3" value="b"><span class="option-letter">b.</span><span class="option-text"><em>adjective</em>; main or important</span></label>
+          <label class="mc-option"><input type="radio" name="q3" value="c"><span class="option-letter">c.</span><span class="option-text"><em>adjective</em>; in, at, or near the middle of something</span></label>
+          <label class="mc-option"><input type="radio" name="q3" value="d"><span class="option-letter">d.</span><span class="option-text"><em>adjective</em>; controlled from one main place</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="4"><div class="q-num">4.</div><div class="q-body">
+        <div class="q-text">What is true about the Taj Mahal?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q4" value="a"><span class="option-letter">a.</span><span class="option-text">It took over twenty years to build.</span></label>
+          <label class="mc-option"><input type="radio" name="q4" value="b"><span class="option-letter">b.</span><span class="option-text">The building was completed after Shah Jahan's son became emperor.</span></label>
+          <label class="mc-option"><input type="radio" name="q4" value="c"><span class="option-letter">c.</span><span class="option-text">Shah Jahan was kept in the building until his death in 1666.</span></label>
+          <label class="mc-option"><input type="radio" name="q4" value="d"><span class="option-letter">d.</span><span class="option-text">The emperor used only black marble to build the Taj Mahal.</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="5"><div class="q-num">5.</div><div class="q-body">
+        <div class="q-text">According to the last sentence of the passage, why do millions of people visit the Taj Mahal every year?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q5" value="a"><span class="option-letter">a.</span><span class="option-text">to remember Mumtaz Mahal</span></label>
+          <label class="mc-option"><input type="radio" name="q5" value="b"><span class="option-letter">b.</span><span class="option-text">to see the body of Shah Jahan</span></label>
+          <label class="mc-option"><input type="radio" name="q5" value="c"><span class="option-letter">c.</span><span class="option-text">to see how beautiful the building is</span></label>
+          <label class="mc-option"><input type="radio" name="q5" value="d"><span class="option-letter">d.</span><span class="option-text">to hear stories about the Taj Mahal</span></label>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q6–15: Boldt Castle -->
+  <div class="test-section">
+    <div class="section-header">
+      <span class="section-title">Boldt Castle</span>
+      <span class="lesson-tag">Lesson A &bull; Questions 6–15</span>
+    </div>
+    <div class="passage-card">
+      <p><span class="para-label">[A]</span> Once upon a time, a young German teenager headed across the Atlantic Ocean for the United States. Arriving in New York City in 1864, George Boldt got his first job working in a hotel kitchen and quickly worked his way up in the hotel industry. Twelve years later, Boldt met the love of his life, Louise Augusta Kehrer, and the two were married in 1877.</p>
+      <p><span class="para-label">[B]</span> After 20 years of marriage, Boldt had become a millionaire and bought his very own island in New York. As a token of his love, Boldt decided to build his wife a castle on the island. In 1900, many builders and artists helped him start work on the huge project. Four years later, however, tragedy struck.</p>
+      <p><span class="para-label">[C]</span> Boldt's wife Louise died of a heart problem at 42 years of age. Heartbroken, Boldt stopped the construction. Workers went home, and the castle was left unfinished. After George Boldt died, a local company took control of the property, and in 1977, construction began again. Millions of dollars were spent on the building. Eventually, it looked like George Boldt may have originally imagined.</p>
+      <p><span class="para-label">[D]</span> Although George and Louise Boldt never got to enjoy their beautiful castle, many other couples have begun their own love stories on the island. Today, Boldt Castle is a popular tourist destination for weddings and romantic vacations. Through couples like these, Boldt's love story lives on.</p>
+    </div>
+    <div class="directions-bar">Directions: Choose the best answer for questions 6–10. Then use the annotated passage to answer questions 11–15.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="6"><div class="q-num">6.</div><div class="q-body">
+        <div class="q-text">This passage ____.</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q6" value="a"><span class="option-letter">a.</span><span class="option-text">tells a story about why a building was constructed</span></label>
+          <label class="mc-option"><input type="radio" name="q6" value="b"><span class="option-letter">b.</span><span class="option-text">compares different types of historical buildings</span></label>
+          <label class="mc-option"><input type="radio" name="q6" value="c"><span class="option-letter">c.</span><span class="option-text">explains how a building was constructed</span></label>
+          <label class="mc-option"><input type="radio" name="q6" value="d"><span class="option-letter">d.</span><span class="option-text">describes the story of how two people fell in love</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="7"><div class="q-num">7.</div><div class="q-body">
+        <div class="q-text">Which of the following is NOT true about George Boldt?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q7" value="a"><span class="option-letter">a.</span><span class="option-text">He was originally from Germany.</span></label>
+          <label class="mc-option"><input type="radio" name="q7" value="b"><span class="option-letter">b.</span><span class="option-text">He arrived in the United States in 1877.</span></label>
+          <label class="mc-option"><input type="radio" name="q7" value="c"><span class="option-letter">c.</span><span class="option-text">He became rich after working in the hotel industry.</span></label>
+          <label class="mc-option"><input type="radio" name="q7" value="d"><span class="option-letter">d.</span><span class="option-text">He died before the castle was finished.</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="8"><div class="q-num">8.</div><div class="q-body">
+        <div class="q-text">In paragraph B, what does <em>tragedy struck</em> mean?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q8" value="a"><span class="option-letter">a.</span><span class="option-text">Work began to slow down.</span></label>
+          <label class="mc-option"><input type="radio" name="q8" value="b"><span class="option-letter">b.</span><span class="option-text">The situation started to improve.</span></label>
+          <label class="mc-option"><input type="radio" name="q8" value="c"><span class="option-letter">c.</span><span class="option-text">A very sad event happened.</span></label>
+          <label class="mc-option"><input type="radio" name="q8" value="d"><span class="option-letter">d.</span><span class="option-text">He stopped loving her.</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="9"><div class="q-num">9.</div><div class="q-body">
+        <div class="q-text">According to the passage, which statement is true?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q9" value="a"><span class="option-letter">a.</span><span class="option-text">Boldt Castle was never finished.</span></label>
+          <label class="mc-option"><input type="radio" name="q9" value="b"><span class="option-letter">b.</span><span class="option-text">Boldt Castle cost millions of dollars to build.</span></label>
+          <label class="mc-option"><input type="radio" name="q9" value="c"><span class="option-letter">c.</span><span class="option-text">The castle was eventually built by Boldt's son.</span></label>
+          <label class="mc-option"><input type="radio" name="q9" value="d"><span class="option-letter">d.</span><span class="option-text">George and Louise lived in Boldt Castle for 42 years.</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="10"><div class="q-num">10.</div><div class="q-body">
+        <div class="q-text">What is the main idea of paragraph D?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q10" value="a"><span class="option-letter">a.</span><span class="option-text">Thousands of weddings are held at Boldt Castle each year.</span></label>
+          <label class="mc-option"><input type="radio" name="q10" value="b"><span class="option-letter">b.</span><span class="option-text">When George Boldt saw the finished castle, he was very happy.</span></label>
+          <label class="mc-option"><input type="radio" name="q10" value="c"><span class="option-letter">c.</span><span class="option-text">George and Louise's love lives on through other couples who visit the castle.</span></label>
+          <label class="mc-option"><input type="radio" name="q10" value="d"><span class="option-letter">d.</span><span class="option-text">Boldt Castle is one of the main tourist attractions in New York.</span></label>
+        </div>
+      </div></div>
+      <!-- Q11–15: Annotating Text -->
+      <div class="question-row" data-q="11"><div class="q-num">11.</div><div class="q-body">
+        <div class="q-text">Directions: Answer questions about the annotated passage. Which phrase from paragraph A means "to move to a higher position"?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q11" value="a"><span class="option-letter">a.</span><span class="option-text">once upon a time</span></label>
+          <label class="mc-option"><input type="radio" name="q11" value="b"><span class="option-letter">b.</span><span class="option-text">work your way up</span></label>
+          <label class="mc-option"><input type="radio" name="q11" value="c"><span class="option-letter">c.</span><span class="option-text">tragedy struck</span></label>
+          <label class="mc-option"><input type="radio" name="q11" value="d"><span class="option-letter">d.</span><span class="option-text">live on</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="12"><div class="q-num">12.</div><div class="q-body">
+        <div class="q-text">When did Boldt get married?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q12" value="a"><span class="option-letter">a.</span><span class="option-text">1864</span></label>
+          <label class="mc-option"><input type="radio" name="q12" value="b"><span class="option-letter">b.</span><span class="option-text">1877</span></label>
+          <label class="mc-option"><input type="radio" name="q12" value="c"><span class="option-letter">c.</span><span class="option-text">1900</span></label>
+          <label class="mc-option"><input type="radio" name="q12" value="d"><span class="option-letter">d.</span><span class="option-text">1977</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="13"><div class="q-num">13.</div><div class="q-body">
+        <div class="q-text">In paragraph B, what did the reader most likely not understand?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q13" value="a"><span class="option-letter">a.</span><span class="option-text">why Boldt built the castle</span></label>
+          <label class="mc-option"><input type="radio" name="q13" value="b"><span class="option-letter">b.</span><span class="option-text">where the castle was built</span></label>
+          <label class="mc-option"><input type="radio" name="q13" value="c"><span class="option-letter">c.</span><span class="option-text">the meaning of <em>millionaire</em></span></label>
+          <label class="mc-option"><input type="radio" name="q13" value="d"><span class="option-letter">d.</span><span class="option-text">the meaning of <em>tragedy struck</em></span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="14"><div class="q-num">14.</div><div class="q-body">
+        <div class="q-text">Which paragraph is about why Boldt Castle was built?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q14" value="a"><span class="option-letter">a.</span><span class="option-text">Paragraph A</span></label>
+          <label class="mc-option"><input type="radio" name="q14" value="b"><span class="option-letter">b.</span><span class="option-text">Paragraph B</span></label>
+          <label class="mc-option"><input type="radio" name="q14" value="c"><span class="option-letter">c.</span><span class="option-text">Paragraph C</span></label>
+          <label class="mc-option"><input type="radio" name="q14" value="d"><span class="option-letter">d.</span><span class="option-text">Paragraph D</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="15"><div class="q-num">15.</div><div class="q-body">
+        <div class="q-text">Which paragraph is mainly about what happened after Louise passed away?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q15" value="a"><span class="option-letter">a.</span><span class="option-text">Paragraph A</span></label>
+          <label class="mc-option"><input type="radio" name="q15" value="b"><span class="option-letter">b.</span><span class="option-text">Paragraph B</span></label>
+          <label class="mc-option"><input type="radio" name="q15" value="c"><span class="option-letter">c.</span><span class="option-text">Paragraph C</span></label>
+          <label class="mc-option"><input type="radio" name="q15" value="d"><span class="option-letter">d.</span><span class="option-text">Paragraph D</span></label>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q16–23: Lesson A Vocabulary -->
+  <div class="test-section">
+    <div class="section-header">
+      <span class="section-title">Vocabulary</span>
+      <span class="lesson-tag">Lesson A &bull; Questions 16–23</span>
+    </div>
+    <div class="directions-bar top-border">Directions: Complete each sentence with the correct word from the box. Then match each sentence starter with the correct ending.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="16"><div class="q-num">16.</div><div class="q-body">
+        <div class="word-box"><span class="word-pill">finish</span><span class="word-pill">complete</span><span class="word-pill">together</span><span class="word-pill">during</span></div>
+        <div class="fill-sentence">I don't think we could ever live <select class="answer-select" id="q16"><option value="">— select —</option><option value="finish">finish</option><option value="complete">complete</option><option value="together">together</option><option value="during">during</option></select>, we would drive each other crazy!</div>
+      </div></div>
+      <div class="question-row" data-q="17"><div class="q-num">17.</div><div class="q-body">
+        <div class="fill-sentence">It was a tough race, but I managed to <select class="answer-select" id="q17"><option value="">— select —</option><option value="finish">finish</option><option value="complete">complete</option><option value="together">together</option><option value="during">during</option></select> in second place.</div>
+      </div></div>
+      <div class="question-row" data-q="18"><div class="q-num">18.</div><div class="q-body">
+        <div class="fill-sentence">The castle was destroyed <select class="answer-select" id="q18"><option value="">— select —</option><option value="finish">finish</option><option value="complete">complete</option><option value="together">together</option><option value="during">during</option></select> the war, but it was later rebuilt.</div>
+      </div></div>
+      <div class="question-row" data-q="19"><div class="q-num">19.</div><div class="q-body">
+        <div class="fill-sentence">I'm not sure I believe you. Are you telling me the <select class="answer-select" id="q19"><option value="">— select —</option><option value="finish">finish</option><option value="complete">complete</option><option value="together">together</option><option value="during">during</option></select> story?</div>
+      </div></div>
+      <!-- Matching Q20–23 -->
+      <div class="question-row" data-q="20"><div class="q-num">20.</div><div class="q-body">
+        <div class="q-text">Directions: Match each sentence starter with the correct ending.</div>
+        <div class="match-key"><strong>a.</strong> is born. &nbsp;&nbsp; <strong>b.</strong> will do it. &nbsp;&nbsp; <strong>c.</strong> to visit. &nbsp;&nbsp; <strong>d.</strong> the middle.</div>
+        <div class="fill-sentence">A <em>central</em> piece of something is in ____
+          <select class="answer-select" id="q20"><option value="">— select —</option><option value="a">a. is born.</option><option value="b">b. will do it.</option><option value="c">c. to visit.</option><option value="d">d. the middle.</option></select>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="21"><div class="q-num">21.</div><div class="q-body">
+        <div class="fill-sentence">A <em>birth</em> is when a baby ____
+          <select class="answer-select" id="q21"><option value="">— select —</option><option value="a">a. is born.</option><option value="b">b. will do it.</option><option value="c">c. to visit.</option><option value="d">d. the middle.</option></select>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="22"><div class="q-num">22.</div><div class="q-body">
+        <div class="fill-sentence">A <em>tourist</em> is someone who comes to a place ____
+          <select class="answer-select" id="q22"><option value="">— select —</option><option value="a">a. is born.</option><option value="b">b. will do it.</option><option value="c">c. to visit.</option><option value="d">d. the middle.</option></select>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="23"><div class="q-num">23.</div><div class="q-body">
+        <div class="fill-sentence">When you <em>promise</em> to do something, you ____
+          <select class="answer-select" id="q23"><option value="">— select —</option><option value="a">a. is born.</option><option value="b">b. will do it.</option><option value="c">c. to visit.</option><option value="d">d. the middle.</option></select>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ==================== LESSON B ==================== -->
+
+  <!-- Q24–28: The Great Dome of Florence -->
+  <div class="test-section">
+    <div class="section-header">
+      <span class="section-title">The Great Dome of Florence</span>
+      <span class="lesson-tag">Lesson B &bull; Questions 24–28</span>
+    </div>
+    <div class="passage-card">
+      <p><span class="para-label">[A]</span> In 1419, a clockmaker named Filippo Brunelleschi started work on a very difficult project. He was building the dome of Florence's main cathedral,<sup>1</sup> the Basilica di Santa Maria del Fiore. For 1,500 years, the world's largest dome belonged to the Pantheon in Rome. Brunelleschi's job was to build one even larger.</p>
+      <p><span class="para-label">[B]</span> The building of the cathedral began in 1296. By 1359, much of it was complete, but no one knew how to build its dome. Many builders could build concrete<sup>2</sup> domes. However, the dome in Florence needed to be wider than any dome ever built. A concrete dome would be too heavy and would easily fall. The cathedral, therefore, remained unfinished for many years.</p>
+      <p><span class="para-label">[C]</span> Filippo Brunelleschi promised to find a solution. He said he would build two domes, an inner dome made of stone and an outer one made of light bricks.<sup>3</sup> He would use lighter materials as he worked upwards. Strong rings made of stone, wood, and iron would hold everything together.</p>
+      <p><span class="para-label">[D]</span> Brunelleschi also had to find a way to lift the materials high into the air. What did he do? He invented a new machine to do the job.</p>
+      <p><span class="para-label">[E]</span> Building the dome took 16 years. Brunelleschi had done something no one else could. However, he left no pictures of his design. So — even today — experts don't fully understand how this incredible structure was built.</p>
+      <div class="footnotes">
+        <sup>1</sup> A <strong>cathedral</strong> is a kind of church building, usually quite big and beautiful.<br>
+        <sup>2</sup> <strong>Concrete</strong> is a hard material, similar to stone.<br>
+        <sup>3</sup> <strong>Bricks</strong> are small pieces of hard material used for building.
+      </div>
+    </div>
+    <div class="directions-bar">Directions: Choose the best answer for each question.</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="24"><div class="q-num">24.</div><div class="q-body">
+        <div class="q-text">What could another title for this passage be?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q24" value="a"><span class="option-letter">a.</span><span class="option-text">Famous Domes in Italy</span></label>
+          <label class="mc-option"><input type="radio" name="q24" value="b"><span class="option-letter">b.</span><span class="option-text">Building Practices in the 1400s</span></label>
+          <label class="mc-option"><input type="radio" name="q24" value="c"><span class="option-letter">c.</span><span class="option-text">Brunelleschi's Work of a Lifetime</span></label>
+          <label class="mc-option"><input type="radio" name="q24" value="d"><span class="option-letter">d.</span><span class="option-text">A Day in the Life of a Dome Builder</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="25"><div class="q-num">25.</div><div class="q-body">
+        <div class="q-text">What is paragraph B mainly about?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q25" value="a"><span class="option-letter">a.</span><span class="option-text">why the cathedral remained unfinished for many years</span></label>
+          <label class="mc-option"><input type="radio" name="q25" value="b"><span class="option-letter">b.</span><span class="option-text">how the cathedral was used for 100 years</span></label>
+          <label class="mc-option"><input type="radio" name="q25" value="c"><span class="option-letter">c.</span><span class="option-text">why the dome needed to be so wide</span></label>
+          <label class="mc-option"><input type="radio" name="q25" value="d"><span class="option-letter">d.</span><span class="option-text">how popular concrete domes were in 1359</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="26"><div class="q-num">26.</div><div class="q-body">
+        <div class="q-text">In paragraph C, what does <em>one</em> refer to?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q26" value="a"><span class="option-letter">a.</span><span class="option-text">dome</span></label>
+          <label class="mc-option"><input type="radio" name="q26" value="b"><span class="option-letter">b.</span><span class="option-text">brick</span></label>
+          <label class="mc-option"><input type="radio" name="q26" value="c"><span class="option-letter">c.</span><span class="option-text">stone</span></label>
+          <label class="mc-option"><input type="radio" name="q26" value="d"><span class="option-letter">d.</span><span class="option-text">solution</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="27"><div class="q-num">27.</div><div class="q-body">
+        <div class="q-text">Why did Brunelleschi have to invent a new machine?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q27" value="a"><span class="option-letter">a.</span><span class="option-text">to help builders reach the top of the dome</span></label>
+          <label class="mc-option"><input type="radio" name="q27" value="b"><span class="option-letter">b.</span><span class="option-text">to make the roof of the dome lighter</span></label>
+          <label class="mc-option"><input type="radio" name="q27" value="c"><span class="option-letter">c.</span><span class="option-text">to lift materials high in the air</span></label>
+          <label class="mc-option"><input type="radio" name="q27" value="d"><span class="option-letter">d.</span><span class="option-text">to make concrete domes</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="28"><div class="q-num">28.</div><div class="q-body">
+        <div class="q-text">According to the passage, which of the following is true about the Basilica di Santa Maria del Fiore?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q28" value="a"><span class="option-letter">a.</span><span class="option-text">The cathedral is located in Rome.</span></label>
+          <label class="mc-option"><input type="radio" name="q28" value="b"><span class="option-letter">b.</span><span class="option-text">It has the world's largest concrete dome.</span></label>
+          <label class="mc-option"><input type="radio" name="q28" value="c"><span class="option-letter">c.</span><span class="option-text">The cathedral was completed in 1359.</span></label>
+          <label class="mc-option"><input type="radio" name="q28" value="d"><span class="option-letter">d.</span><span class="option-text">No one but Brunelleschi knew how he built the dome.</span></label>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q29–38: The Great Wall of China + Infographic -->
+  <div class="test-section">
+    <div class="section-header">
+      <span class="section-title">The Great Wall of China</span>
+      <span class="lesson-tag">Lesson B &bull; Questions 29–38</span>
+    </div>
+    <div class="passage-card">
+      <p><span class="para-label">[A]</span> Stretching across 8,850 kilometers of northern China, the Great Wall is one of the world's most famous pieces of architecture. But the Great Wall isn't just one wall. It's actually many walls that have been built up and connected over the centuries.</p>
+      <p><span class="para-label">[B]</span> As early as the eighth century B.C., Chinese rulers were building walls as a defense against attackers. The first walls were made of simple materials, but they were very effective. In 221 B.C., China's first emperor, Qin Shi Huang, ordered that a wall be built to keep out northern armies. Hundreds of thousands of workers built the wall using stones from the local mountains. During the 14th century, the Ming dynasty started to add other features to the walls. This included nearly 25,000 watchtowers, walls that soldiers could walk on, and openings in the walls for archers to shoot through.</p>
+      <p><span class="para-label">[C]</span> Today, the Great Wall is still under construction. However, this is no longer because of attacking armies. The wall welcomes millions of visitors each year, and so the wall is often getting damaged. As a result, the Chinese government is working hard to keep the wall in good condition, hoping to make sure the Great Wall stands for thousands more years to come.</p>
+    </div>
+    <div class="directions-bar">Directions: Choose the best answer for questions 29–33. Then answer infographic questions 34–38 (choose one or more answers).</div>
+    <div class="questions-block">
+      <div class="question-row" data-q="29"><div class="q-num">29.</div><div class="q-body">
+        <div class="q-text">According to the passage, when were the first parts of the wall built?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q29" value="a"><span class="option-letter">a.</span><span class="option-text">in the 8th century B.C.</span></label>
+          <label class="mc-option"><input type="radio" name="q29" value="b"><span class="option-letter">b.</span><span class="option-text">in 221 B.C.</span></label>
+          <label class="mc-option"><input type="radio" name="q29" value="c"><span class="option-letter">c.</span><span class="option-text">in the 14th century</span></label>
+          <label class="mc-option"><input type="radio" name="q29" value="d"><span class="option-letter">d.</span><span class="option-text">in the 16th century</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="30"><div class="q-num">30.</div><div class="q-body">
+        <div class="q-text">What is NOT true about Qin Shi Huang?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q30" value="a"><span class="option-letter">a.</span><span class="option-text">He was China's first emperor.</span></label>
+          <label class="mc-option"><input type="radio" name="q30" value="b"><span class="option-letter">b.</span><span class="option-text">He wanted a wall to keep out northern armies.</span></label>
+          <label class="mc-option"><input type="radio" name="q30" value="c"><span class="option-letter">c.</span><span class="option-text">The wall he ordered to be built was made of stone.</span></label>
+          <label class="mc-option"><input type="radio" name="q30" value="d"><span class="option-letter">d.</span><span class="option-text">He lived during the Ming dynasty.</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="31"><div class="q-num">31.</div><div class="q-body">
+        <div class="q-text">In paragraph B, what is a <em>watchtower</em>?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q31" value="a"><span class="option-letter">a.</span><span class="option-text">a person in the army</span></label>
+          <label class="mc-option"><input type="radio" name="q31" value="b"><span class="option-letter">b.</span><span class="option-text">a damaged part of a wall</span></label>
+          <label class="mc-option"><input type="radio" name="q31" value="c"><span class="option-letter">c.</span><span class="option-text">a tall building</span></label>
+          <label class="mc-option"><input type="radio" name="q31" value="d"><span class="option-letter">d.</span><span class="option-text">a type of building material</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="32"><div class="q-num">32.</div><div class="q-body">
+        <div class="q-text">In paragraph C, why does the author mention <em>attacking armies</em>?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q32" value="a"><span class="option-letter">a.</span><span class="option-text">to explain the main reasons for building the wall</span></label>
+          <label class="mc-option"><input type="radio" name="q32" value="b"><span class="option-letter">b.</span><span class="option-text">to show a difference between the past and present</span></label>
+          <label class="mc-option"><input type="radio" name="q32" value="c"><span class="option-letter">c.</span><span class="option-text">to give an example of how the wall has been damaged</span></label>
+          <label class="mc-option"><input type="radio" name="q32" value="d"><span class="option-letter">d.</span><span class="option-text">to suggest a future danger to the wall</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="33"><div class="q-num">33.</div><div class="q-body">
+        <div class="q-text">What is the main purpose of paragraph C?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q33" value="a"><span class="option-letter">a.</span><span class="option-text">to give a brief history of the wall</span></label>
+          <label class="mc-option"><input type="radio" name="q33" value="b"><span class="option-letter">b.</span><span class="option-text">to suggest that readers do not visit the wall</span></label>
+          <label class="mc-option"><input type="radio" name="q33" value="c"><span class="option-letter">c.</span><span class="option-text">to describe the dangers facing the wall today</span></label>
+          <label class="mc-option"><input type="radio" name="q33" value="d"><span class="option-letter">d.</span><span class="option-text">to explain the plans to increase the size of the wall</span></label>
+        </div>
+      </div></div>
+      <!-- Infographic Q34–38 (multi-select where needed) -->
+      <div class="question-row" data-q="34"><div class="q-num">34.</div><div class="q-body">
+        <div class="q-text">Infographic question: What information does the infographic NOT show?</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q34" value="a"><span class="option-letter">a.</span><span class="option-text">the names of the people who designed the buildings</span></label>
+          <label class="mc-option"><input type="radio" name="q34" value="b"><span class="option-letter">b.</span><span class="option-text">the age of the buildings</span></label>
+          <label class="mc-option"><input type="radio" name="q34" value="c"><span class="option-letter">c.</span><span class="option-text">the places where the buildings were constructed</span></label>
+          <label class="mc-option"><input type="radio" name="q34" value="d"><span class="option-letter">d.</span><span class="option-text">the sizes of the buildings when compared to each other</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="35"><div class="q-num">35.</div><div class="q-body">
+        <div class="q-text">The buildings in the infographic are organized from left to right in order of ____.</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="radio" name="q35" value="a"><span class="option-letter">a.</span><span class="option-text">location</span></label>
+          <label class="mc-option"><input type="radio" name="q35" value="b"><span class="option-letter">b.</span><span class="option-text">size</span></label>
+          <label class="mc-option"><input type="radio" name="q35" value="c"><span class="option-letter">c.</span><span class="option-text">age</span></label>
+          <label class="mc-option"><input type="radio" name="q35" value="d"><span class="option-letter">d.</span><span class="option-text">their names</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="36"><div class="q-num">36.</div><div class="q-body">
+        <div class="q-text">Which TWO domes are wider than the Gol Gumbad? (Choose two)</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="checkbox" name="q36" value="a"><span class="option-letter">a.</span><span class="option-text">Taj Mahal</span></label>
+          <label class="mc-option"><input type="checkbox" name="q36" value="b"><span class="option-letter">b.</span><span class="option-text">U.S. Capitol</span></label>
+          <label class="mc-option"><input type="checkbox" name="q36" value="c"><span class="option-letter">c.</span><span class="option-text">St. Peter's Basilica</span></label>
+          <label class="mc-option"><input type="checkbox" name="q36" value="d"><span class="option-letter">d.</span><span class="option-text">Santa Maria del Fiore</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="37"><div class="q-num">37.</div><div class="q-body">
+        <div class="q-text">Which TWO buildings were built in the same century as St. Peter's Basilica? (Choose two)</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="checkbox" name="q37" value="a"><span class="option-letter">a.</span><span class="option-text">Taj Mahal</span></label>
+          <label class="mc-option"><input type="checkbox" name="q37" value="b"><span class="option-letter">b.</span><span class="option-text">Gol Gumbad</span></label>
+          <label class="mc-option"><input type="checkbox" name="q37" value="c"><span class="option-letter">c.</span><span class="option-text">Santa Maria del Fiore</span></label>
+          <label class="mc-option"><input type="checkbox" name="q37" value="d"><span class="option-letter">d.</span><span class="option-text">St. Peter's Cathedral</span></label>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="38"><div class="q-num">38.</div><div class="q-body">
+        <div class="q-text">Which TWO buildings are similar in height to the Hagia Sophia? (Choose two)</div>
+        <div class="mc-options">
+          <label class="mc-option"><input type="checkbox" name="q38" value="a"><span class="option-letter">a.</span><span class="option-text">Pantheon</span></label>
+          <label class="mc-option"><input type="checkbox" name="q38" value="b"><span class="option-letter">b.</span><span class="option-text">Taj Mahal</span></label>
+          <label class="mc-option"><input type="checkbox" name="q38" value="c"><span class="option-letter">c.</span><span class="option-text">St. Paul's Cathedral</span></label>
+          <label class="mc-option"><input type="checkbox" name="q38" value="d"><span class="option-letter">d.</span><span class="option-text">St. Peter's Basilica</span></label>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q39–46: Lesson B Vocabulary -->
+  <div class="test-section">
+    <div class="section-header">
+      <span class="section-title">Vocabulary</span>
+      <span class="lesson-tag">Lesson B &bull; Questions 39–46</span>
+    </div>
+    <div class="directions-bar top-border">Directions: Match each sentence starter with the correct ending (Q39–42). Then match each vocabulary word to its definition (Q43–46).</div>
+    <div class="questions-block">
+      <!-- Matching sentence starters Q39–42 -->
+      <div class="question-row" data-q="39"><div class="q-num">39.</div><div class="q-body">
+        <div class="match-key"><strong>a.</strong> it's <em>incredible</em>! &nbsp;&nbsp; <strong>b.</strong> very <em>light</em>. &nbsp;&nbsp; <strong>c.</strong> <em>remain</em> closed. &nbsp;&nbsp; <strong>d.</strong> modern <em>design</em>.</div>
+        <div class="fill-sentence">Until the weather improves, the airport will have to ____
+          <select class="answer-select" id="q39"><option value="">— select —</option><option value="a">a. it's incredible!</option><option value="b">b. very light.</option><option value="c">c. remain closed.</option><option value="d">d. modern design.</option></select>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="40"><div class="q-num">40.</div><div class="q-body">
+        <div class="fill-sentence">The entire hospital was built in less than a year; ____
+          <select class="answer-select" id="q40"><option value="">— select —</option><option value="a">a. it's incredible!</option><option value="b">b. very light.</option><option value="c">c. remain closed.</option><option value="d">d. modern design.</option></select>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="41"><div class="q-num">41.</div><div class="q-body">
+        <div class="fill-sentence">The apartment building has a ____
+          <select class="answer-select" id="q41"><option value="">— select —</option><option value="a">a. it's incredible!</option><option value="b">b. very light.</option><option value="c">c. remain closed.</option><option value="d">d. modern design.</option></select>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="42"><div class="q-num">42.</div><div class="q-body">
+        <div class="fill-sentence">This wire is strong but weighs almost nothing, it's ____
+          <select class="answer-select" id="q42"><option value="">— select —</option><option value="a">a. it's incredible!</option><option value="b">b. very light.</option><option value="c">c. remain closed.</option><option value="d">d. modern design.</option></select>
+        </div>
+      </div></div>
+      <!-- Vocabulary matching Q43–46 -->
+      <div class="question-row" data-q="43"><div class="q-num">43.</div><div class="q-body">
+        <div class="q-text">Directions: Match each vocabulary word to its definition.</div>
+        <div class="match-key"><strong>a.</strong> the answer to a problem &nbsp;&nbsp; <strong>b.</strong> to be far from one side to the other &nbsp;&nbsp; <strong>c.</strong> to create something new &nbsp;&nbsp; <strong>d.</strong> to move up; to hold weight and push up</div>
+        <div class="fill-sentence"><em>lift</em> →
+          <select class="answer-select" id="q43"><option value="">— select —</option><option value="a">a. the answer to a problem</option><option value="b">b. to be far from one side to the other</option><option value="c">c. to create something new</option><option value="d">d. to move up; to hold weight and push up</option></select>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="44"><div class="q-num">44.</div><div class="q-body">
+        <div class="fill-sentence"><em>invent</em> →
+          <select class="answer-select" id="q44"><option value="">— select —</option><option value="a">a. the answer to a problem</option><option value="b">b. to be far from one side to the other</option><option value="c">c. to create something new</option><option value="d">d. to move up; to hold weight and push up</option></select>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="45"><div class="q-num">45.</div><div class="q-body">
+        <div class="fill-sentence"><em>solution</em> →
+          <select class="answer-select" id="q45"><option value="">— select —</option><option value="a">a. the answer to a problem</option><option value="b">b. to be far from one side to the other</option><option value="c">c. to create something new</option><option value="d">d. to move up; to hold weight and push up</option></select>
+        </div>
+      </div></div>
+      <div class="question-row" data-q="46"><div class="q-num">46.</div><div class="q-body">
+        <div class="fill-sentence"><em>wide</em> →
+          <select class="answer-select" id="q46"><option value="">— select —</option><option value="a">a. the answer to a problem</option><option value="b">b. to be far from one side to the other</option><option value="c">c. to create something new</option><option value="d">d. to move up; to hold weight and push up</option></select>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="warning-bar" id="warning-bar">Please answer all questions before submitting.</div>
+  <div class="submit-area">
+    <button class="submit-btn" id="submit-btn" onclick="submitTest()">Submit Test</button>
+  </div>
+  <div class="results-card" id="results-card">
+    <div class="score-display" id="score-display"></div>
+    <div class="score-label">out of 46</div>
+    <div class="score-meta" id="score-meta"></div>
+    <div class="status-msg" id="status-msg"></div>
+  </div>
+
+</div><!-- end main-wrap -->
+<script>
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyeHqex-Mzdkj5gSPTuh9Jl_z_7YsVgUdDy6y2gIjR5QC2ooh6tkfxWLwjh3mdbyDNVLg/exec';
+
+const ANSWERS = {
+  // Lesson A – Love Poem in Stone Q1–5
+  q1:  {type:'radio', correct:'a'},
+  q2:  {type:'radio', correct:'b'},
+  q3:  {type:'radio', correct:'c'},
+  q4:  {type:'radio', correct:'a'},
+  q5:  {type:'radio', correct:'c'},
+  // Lesson A – Boldt Castle Q6–15
+  q6:  {type:'radio', correct:'a'},
+  q7:  {type:'radio', correct:'b'},
+  q8:  {type:'radio', correct:'c'},
+  q9:  {type:'radio', correct:'b'},
+  q10: {type:'radio', correct:'c'},
+  q11: {type:'radio', correct:'b'},
+  q12: {type:'radio', correct:'b'},
+  q13: {type:'radio', correct:'d'},
+  q14: {type:'radio', correct:'b'},
+  q15: {type:'radio', correct:'c'},
+  // Lesson A – Vocabulary Q16–23
+  q16: {type:'select', correct:'together'},
+  q17: {type:'select', correct:'finish'},
+  q18: {type:'select', correct:'during'},
+  q19: {type:'select', correct:'complete'},
+  q20: {type:'select', correct:'d'},
+  q21: {type:'select', correct:'a'},
+  q22: {type:'select', correct:'c'},
+  q23: {type:'select', correct:'b'},
+  // Lesson B – Great Dome Q24–28
+  q24: {type:'radio', correct:'c'},
+  q25: {type:'radio', correct:'a'},
+  q26: {type:'radio', correct:'a'},
+  q27: {type:'radio', correct:'c'},
+  q28: {type:'radio', correct:'d'},
+  // Lesson B – Great Wall Q29–33
+  q29: {type:'radio', correct:'a'},
+  q30: {type:'radio', correct:'d'},
+  q31: {type:'radio', correct:'c'},
+  q32: {type:'radio', correct:'b'},
+  q33: {type:'radio', correct:'c'},
+  // Lesson B – Infographic Q34–38
+  q34: {type:'radio', correct:'a'},
+  q35: {type:'radio', correct:'c'},
+  q36: {type:'multi', correct:['c','d']},
+  q37: {type:'multi', correct:['a','b']},
+  q38: {type:'multi', correct:['a','b']},
+  // Lesson B – Vocabulary Q39–46
+  q39: {type:'select', correct:'c'},
+  q40: {type:'select', correct:'a'},
+  q41: {type:'select', correct:'d'},
+  q42: {type:'select', correct:'b'},
+  q43: {type:'select', correct:'d'},
+  q44: {type:'select', correct:'c'},
+  q45: {type:'select', correct:'a'},
+  q46: {type:'select', correct:'b'},
+};
+
+function getAnswer(qid) {
+  const info = ANSWERS[qid];
+  if (!info) return null;
+  if (info.type === 'radio') {
+    const c = document.querySelector(`input[name="${qid}"]:checked`);
+    return c ? c.value : null;
+  }
+  if (info.type === 'select') {
+    const s = document.getElementById(qid);
+    return (s && s.value) ? s.value : null;
+  }
+  if (info.type === 'multi') {
+    const boxes = document.querySelectorAll(`input[name="${qid}"]:checked`);
+    const vals = Array.from(boxes).map(x => x.value).sort();
+    return vals.length > 0 ? vals : null;
+  }
+  return null;
+}
+
+function getRawAnswer(qid) {
+  const a = getAnswer(qid);
+  if (a === null) return '';
+  if (Array.isArray(a)) return a.join('+');
+  return a;
+}
+
+function isCorrect(qid) {
+  const info = ANSWERS[qid];
+  const a = getAnswer(qid);
+  if (a === null) return false;
+  if (info.type === 'multi') {
+    const c = [...info.correct].sort();
+    return JSON.stringify(a) === JSON.stringify(c);
+  }
+  return a === info.correct;
+}
+
+function submitTest() {
+  const name = document.getElementById('student-name').value.trim();
+  const sid  = document.getElementById('student-id').value.trim();
+  if (!name || !sid) { alert('Please enter your name and student number before submitting.'); return; }
+
+  const unanswered = Object.keys(ANSWERS).filter(qid => getAnswer(qid) === null);
+  document.querySelectorAll('.question-row[data-q]').forEach(row => {
+    const qn = 'q' + row.getAttribute('data-q');
+    row.classList.toggle('unanswered', unanswered.includes(qn));
+  });
+  if (unanswered.length > 0) {
+    const wb = document.getElementById('warning-bar');
+    wb.textContent = `Please answer all questions. ${unanswered.length} question(s) remain unanswered.`;
+    wb.classList.add('visible');
+    document.querySelector('.question-row.unanswered').scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  document.getElementById('warning-bar').classList.remove('visible');
+
+  let score = 0;
+  const responses = {};
+  for (const qid of Object.keys(ANSWERS)) {
+    const ok = isCorrect(qid);
+    if (ok) score++;
+    responses[qid] = { answer: getRawAnswer(qid), correct: ok ? 1 : 0 };
+  }
+  const pct = Math.round((score / 46) * 100);
+  const timestamp = new Date().toLocaleString('en-GB');
+
+  document.getElementById('score-display').textContent = score;
+  document.getElementById('score-meta').innerHTML =
+    `<strong>${name}</strong> &bull; Student No. ${sid}<br>${pct}% &bull; ${timestamp}`;
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  const statusEl = document.getElementById('status-msg');
+  statusEl.textContent = 'Sending results to grade sheet…';
+  statusEl.className = 'status-msg';
+  document.getElementById('results-card').classList.add('visible');
+  document.getElementById('results-card').scrollIntoView({behavior:'smooth'});
+
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST', mode: 'no-cors',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({timestamp, name, studentId: sid, score, total: 46, percent: pct, responses})
+  })
+  .then(() => { statusEl.textContent = 'Results sent to grade sheet successfully.'; statusEl.className = 'status-msg ok'; btn.textContent = 'Submitted'; })
+  .catch(() => { statusEl.textContent = 'Could not reach grade sheet. Please screenshot this result.'; statusEl.className = 'status-msg err'; btn.textContent = 'Submitted'; });
+}
+</script>
+</body>
+</html>
